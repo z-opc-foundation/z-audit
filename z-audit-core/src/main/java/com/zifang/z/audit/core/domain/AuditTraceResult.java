@@ -93,7 +93,7 @@ public class AuditTraceResult {
     /**
      * 汇总视图（**给溯源人看的那一张**）。
      *
-     * <p><b>★ 为什么要多一个 {@code trace} 单条视图</b>：z-watermark 域的
+     * <p><b>★ 为什么要多一个 {@code trace} 单条视图</b>：z-security-watermark 域的
      * HTTP 客户端读的是 {@code trace.traceId} / {@code trace.bizNo} 这类**单条**字段
      * （盲水印溯源只关心「这一条」）。早先本视图只给 {@code events} 数组
      * ⇒ 客户端读不到 {@code trace} ⇒ **真实环境反查永远「查不到」**

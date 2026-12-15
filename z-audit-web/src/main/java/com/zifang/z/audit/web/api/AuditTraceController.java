@@ -28,7 +28,7 @@ import java.util.Map;
  *
  * <p><b>为什么审计域要开这两个口</b>：
  * <ul>
- *   <li>{@code POST /trace} —— <b>写入</b>：z-watermark 打完水印后把
+ *   <li>{@code POST /trace} —— <b>写入</b>：z-security-watermark 打完水印后把
  *       「谁 / 什么单号 / 哪条追踪码」交过来落台账。
  *       ⚠️ <b>本域是 {@code z_audit_event} 表的唯一写者</b> ——
  *       哈希链要求单写者（多写者各持链尾 ⇒ 链分叉）。</li>
@@ -70,14 +70,14 @@ public class AuditTraceController {
     /**
      * ★ 写一条溯源记录（**幂等**：同一 eventId 重复提交只留一条）。
      *
-     * <p>这是 z-watermark 打完水印后**唯一的落台账动作** ——
+     * <p>这是 z-security-watermark 打完水印后**唯一的落台账动作** ——
      * 编排层（z-security）也走同一个口径 ⇒ 同一份内容不会被记两次。
      *
      * @param request 请求体
      * @return 写入结果
      */
     @PostMapping
-    @BizApi(summary = "★ 写一条溯源记录（幂等：同一 eventId 重复提交只留一条）", description = "★ 写一条溯源记录（幂等：同一 eventId 重复提交只留一条）。 这是 z-watermark 打完水印后唯一的落台账动作 —— 编排层（z-security）也走同一个口径 ⇒ 同一份内容不会被记两次。", tags = { "z-audit" })
+    @BizApi(summary = "★ 写一条溯源记录（幂等：同一 eventId 重复提交只留一条）", description = "★ 写一条溯源记录（幂等：同一 eventId 重复提交只留一条）。 这是 z-security-watermark 打完水印后唯一的落台账动作 —— 编排层（z-security）也走同一个口径 ⇒ 同一份内容不会被记两次。", tags = { "z-audit" })
     public ResponseEntity<Map<String, Object>> record(@RequestBody @BizParam(name = "request", type = BizField.FieldType.STRING, description = "请求体", position = BizParam.Position.BODY) TraceRecordRequest request) {
         AuditService service = auditServiceProvider.getIfAvailable();
         if (service == null) {
