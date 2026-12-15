@@ -239,7 +239,7 @@ public class AuditService {
      * <p><b>⚠️ 这也正是「哈希链必须单写者」的由来</b>：若多个服务进程同时往
      * 同一张表写，各自维护自己的链尾 ⇒ 链必然分叉。
      * 正确的部署口径是：**z-audit 是 {@code z_audit_event} 表的唯一写者**，
-     * 其他域（z-watermark / z-biz-security）通过 HTTP 把事件交给它写。
+     * 其他域（z-watermark / z-security）通过 HTTP 把事件交给它写。
      *
      * @param tenantId 租户（可空 ⇒ 全域）
      * @return 重载后的链尾哈希；库里没记录返回链头哨兵

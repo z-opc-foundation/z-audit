@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>⇒ 真正能判红的护栏是：<b>把文件里每一行拿来当类名加载，加载不到即判红</b>。
  * 这是纯机械校验，不依赖 Spring 的任何容错行为。
  *
- * <p>⚠️ 这不是假想风险：z-biz-security 的 imports 文件里就真的写着
+ * <p>⚠️ 这不是假想风险：z-security 的 imports 文件里就真的写着
  * {@code com.zifang.z.biz/security.web.config.BizSecurityAutoConfiguration}（斜杠），
  * 而它的管控面测试走**同包组件扫描**兜底 ⇒ <b>一个测试都没让它变红</b>。
  *
