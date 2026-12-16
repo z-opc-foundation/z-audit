@@ -1,4 +1,4 @@
-# z-audit
+# z-security-audit
 
 > **审计与合规留痕** —— 事件模型 + **哈希链** + 事件出口 SPI + 留存期策略。
 > 边界一句话：**只证明「发生过什么、没被改过」，不做业务判断、不存业务数据。**
@@ -12,12 +12,12 @@
 | 项 | 值 |
 |---|---|
 | 层 | L3 能力仓（可被 Maven Central 口径消费；**本轮不发制品**） |
-| 坐标 | `io.github.yuku123:z-audit`，版本 `1.0.0` |
+| 坐标 | `io.github.yuku123:z-security-audit`，版本 `1.0.0` |
 | parent | `io.github.yuku123:z-boot-parent:1.2.2`（Java 17 / Spring Boot 3.3.13 火车） |
-| 包名 | `com.zifang.z.audit.core.*` |
+| 包名 | `com.zifang.z.security.audit.core.*` |
 | 端口 | 8097 |
 | 库 | 共用单库 `oc`（同 z-biz / z-trade） |
-| 模块 | `z-audit-core` · `z-audit-starter` · `z-audit-web` |
+| 模块 | `z-security-audit-core` · `z-security-audit-starter` · `z-security-audit-web` |
 
 ## 🎯 能力清单
 
@@ -125,10 +125,10 @@ M2 补上**外部锚定**（`z_audit_chain_anchor` 表，与链**分表存放**�
 ## 🏗️ 项目结构
 
 ```
-z-audit/
+z-security-audit/
 ├── pom.xml
-├── z-audit-core/
-│   └── src/main/java/com/zifang/z/audit/core/
+├── z-security-audit-core/
+│   └── src/main/java/com/zifang/z/security/audit/core/
 │       ├── domain/    AuditEvent · AuditAction · AuditResult · RetentionPolicy · AuditRecord
 │       │              ChainAnchor · ChainAnchorRecord
 │       ├── spi/       AuditSink（出口）· AuditQuery（查询）· ChainAnchorStore
@@ -136,13 +136,13 @@ z-audit/
 │       │              ChainAnchorService · PersistentChainAnchorStore
 │       ├── mapper/    AuditEventMapper · ChainAnchorMapper
 │       └── support/   InMemoryAuditStore · InMemoryChainAnchorStore
-├── z-audit-starter/
-│   └── src/main/java/com/zifang/z/audit/starter/config/
+├── z-security-audit-starter/
+│   └── src/main/java/com/zifang/z/security/audit/starter/config/
 │       ├── AuditStarterAutoConfiguration   引擎装配（仅此一处）+ @Import 本域数据源
 │       ├── AuditModuleDataSource           本域数据源（含 @MapperScan，与引擎同生共死）
 │       └── AuditChainTailLoader            启动重载链尾（重启后链不能分叉）
-├── z-audit-web/
-│   └── src/main/java/com/zifang/z/audit/web/
+├── z-security-audit-web/
+│   └── src/main/java/com/zifang/z/security/audit/web/
 │       ├── config/    AuditAutoConfiguration（只管部署关切：健康检查，依赖 starter）
 │       │              · AuditHealthIndicator
 │       └── api/       AuditEventController · ChainAnchorController · ZAuditWebApplication
@@ -177,9 +177,9 @@ z-audit/
 
 ```bash
 export JAVA_HOME=/Users/zifang/Library/Java/JavaVirtualMachines/corretto-17.0.19/Contents/Home
-mvn -f z-audit-core/pom.xml test       # 58 例
-mvn -f z-audit-starter/pom.xml test    # 3 例（H2 真落库）
-mvn -f z-audit-web/pom.xml test        # 20 例（H2 真落库）
+mvn -f z-security-audit-core/pom.xml test       # 58 例
+mvn -f z-security-audit-starter/pom.xml test    # 3 例（H2 真落库）
+mvn -f z-security-audit-web/pom.xml test        # 20 例（H2 真落库）
 ```
 
 > **CI**：push / PR 自动跑 GitHub Actions（`.github/workflows/ci.yml`：JDK 17 + `mvn -B -ntp verify`）。
@@ -253,7 +253,7 @@ GET 过滤、**绕过应用直接改库 ⇒ 检出链断**、取链尾；
 | [z-agent](https://github.com/z-opc-foundation/z-agent) | 云端 Agent 平台的库与 starter——ReAct/Plan 实现 + 注册中心 + REST 网关 + 只读控制面 |
 | [z-agent-kernel](https://github.com/z-opc-foundation/z-agent-kernel) | Agent 框架基座——消息/工具/记忆/provider/会话 SPI + 轻量默认实现（纯 POJO 无 Spring） |
 | [z-asset](https://github.com/z-opc-foundation/z-asset) | 企业资产台账——实物设备全生命周期 + 域名/证书/许可到期提醒 |
-| [z-audit](https://github.com/z-opc-foundation/z-audit) | 审计与合规留痕——事件模型 + 哈希链 + 事件出口 SPI + 留存期策略 **（本仓）** |
+| [z-security-audit](https://github.com/z-opc-foundation/z-security-audit) | 审计与合规留痕——事件模型 + 哈希链 + 事件出口 SPI + 留存期策略 **（本仓）** |
 | [z-biz](https://github.com/z-opc-foundation/z-biz) | 商务外壳域——客户/合同/票据/对账四聚合 |
 | [z-biz-erp](https://github.com/z-opc-foundation/z-biz-erp) | 进销存 ERP——商品/客商/采购/销售/库存流水/应收应付核销（z-biz 业务线） |
 | [z-security](https://github.com/z-opc-foundation/z-security) | 业务数据安全防护入口——场景化策略注册 + 安全线四段流水线对外编排 |

@@ -1,5 +1,5 @@
 -- =============================================================================
--- z-audit M2 增量迁移 —— 给 z_audit_chain_anchor 补 fingerprint 列
+-- z-security-audit M2 增量迁移 —— 给 z_audit_chain_anchor 补 fingerprint 列
 -- =============================================================================
 -- 起因：M1 的 `init.sql` 建的这张表**没有** fingerprint 列，也没有 tenant_id 的
 --       NOT NULL 约束。M2 的锚点机制靠 fingerprint 检出「锚点行自身被绕过应用改过」，

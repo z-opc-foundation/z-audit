@@ -5,16 +5,16 @@
 
 ## 本域在三模式下的角色
 
-| 模式 | z-audit 服务的角色 | 本域红线 |
+| 模式 | z-security-audit 服务的角色 | 本域红线 |
 |---|---|---|
 | A：编排层同进程直写（默认） | **不部署，或只做查询 / 打锚点 / 校验面** | ⛔ **绝不能开写**（POST `/z-team/api/audit/events` 落库 = 第二个写者 ⇒ 链分叉） |
-| B：分进程 HTTP | `z_audit_event` **唯一写者**（编排层 / watermark 走 HTTP 交过来） | ✅ 写入口只有本域开；`z.base.db.audit.*` 指向权威台账库 |
+| B：分进程 HTTP | `z_audit_event` **唯一写者**（编排层 / watermark 走 HTTP 交过来） | ✅ 写入口只有本域开；`z.base.db.security-audit.*` 指向权威台账库 |
 | C：独立审计域（台账中心） | 唯一写者 + 中心化治理（锚点集中、独立权限、独立扩容） | 同 B；多业务面共用一张链 ⇒ **更**不能有任何旁路直写 |
 
 ## 本域各模式通用配置
 
-- 开发 / 测试直连：`z.base.db.audit.url=jdbc:h2:...`（不套 MySQL 键名模式）；
-- 生产口径：`z.base.db.audit.*` 键名模式（`ModuleDataSourceTemplate`）；
+- 开发 / 测试直连：`z.base.db.security-audit.url=jdbc:h2:...`（不套 MySQL 键名模式）；
+- 生产口径：`z.base.db.security-audit.*` 键名模式（`ModuleDataSourceTemplate`）；
 - DDL：`_doc/002_deploy/init.sql`（幂等；`z_audit_event` + `z_audit_chain_anchor` 两表）。
 
 ## 审计域不变式（部署形态怎么换都不许破）

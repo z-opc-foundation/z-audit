@@ -5,7 +5,7 @@
 
 ## 1. 这仓解决什么问题
 
-审计的意义不是「记过」，而是「**记过之后可证明没被改过**」。z-audit 用哈希链 + 外部锚点做到这点：
+审计的意义不是「记过」，而是「**记过之后可证明没被改过**」。z-security-audit 用哈希链 + 外部锚点做到这点：
 
 ```
 record(事件) ──▶ prevHash = 上一条 hash，hash = SHA-256(本条内容 + prevHash) ──▶ Sink 落库/外发
@@ -18,8 +18,8 @@ anchor()     ──▶ 记链尾 hash + 累计条数 + 时刻 + fingerprint ⇒ 
 ## 2. 模块与依赖方向
 
 ```
-z-audit/
-├── z-audit-core/                 纯领域层，不依赖 Spring，可脱离数据库单测
+z-security-audit/
+├── z-security-audit-core/                 纯领域层，不依赖 Spring，可脱离数据库单测
 │   ├── domain/    AuditEvent · AuditAction(18 值) · AuditResult · RetentionPolicy · AuditRecord
 │   │              ChainAnchor · ChainAnchorRecord
 │   ├── spi/       AuditSink（写出口）· AuditQuery（读出口）· ChainAnchorStore
@@ -27,10 +27,10 @@ z-audit/
 │   │              ChainAnchorService · PersistentChainAnchorStore
 │   ├── mapper/    AuditEventMapper · ChainAnchorMapper
 │   └── support/   InMemoryAuditStore · InMemoryChainAnchorStore（测试 / 轻量场景）
-├── z-audit-starter/              引擎装配（仅此一处）+ 本域数据源（自足带走，3 例）
+├── z-security-audit-starter/              引擎装配（仅此一处）+ 本域数据源（自足带走，3 例）
 │   └── config/    AuditStarterAutoConfiguration · AuditModuleDataSource（@MapperScan）
 │                  · AuditChainTailLoader（启动重载链尾）
-└── z-audit-web/                  管控面部署：依赖 starter，只管 REST + 健康检查（20 例）
+└── z-security-audit-web/                  管控面部署：依赖 starter，只管 REST + 健康检查（20 例）
     ├── config/    AuditAutoConfiguration（健康检查）· AuditHealthIndicator
     └── api/       AuditEventController · ChainAnchorController · AuditHealthController
 ```

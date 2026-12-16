@@ -20,14 +20,14 @@
     </parent>
 
     <groupId>io.github.yuku123</groupId>
-    <artifactId>z-audit</artifactId>
+    <artifactId>z-security-audit</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>
 
     <name>审计与合规留痕 :: root</name>
     <description>审计与合规留痕：审计事件模型 + 事件出口 SPI（落库/日志/外部）+ 留存期策略</description>
 
-    <url>https://github.com/z-opc-foundation/z-audit</url>
+    <url>https://github.com/z-opc-foundation/z-security-audit</url>
     <licenses>
         <license>
             <name>Apache License, Version 2.0</name>
@@ -49,16 +49,16 @@
         </developer>
     </developers>
     <scm>
-        <connection>scm:git:https://github.com/z-opc-foundation/z-audit.git</connection>
-        <developerConnection>scm:git:git@github.com:z-opc-foundation/z-audit.git</developerConnection>
-        <url>https://github.com/z-opc-foundation/z-audit</url>
+        <connection>scm:git:https://github.com/z-opc-foundation/z-security-audit.git</connection>
+        <developerConnection>scm:git:git@github.com:z-opc-foundation/z-security-audit.git</developerConnection>
+        <url>https://github.com/z-opc-foundation/z-security-audit</url>
         <tag>HEAD</tag>
     </scm>
 
     <modules>
-        <module>z-audit-core</module>
-        <module>z-audit-starter</module>
-        <module>z-audit-web</module>
+        <module>z-security-audit-core</module>
+        <module>z-security-audit-starter</module>
+        <module>z-security-audit-web</module>
     </modules>
 
     <properties>
@@ -85,22 +85,22 @@
             <!-- 自家 reactor 坐标钉本仓版本（写 ${revision}）。 -->
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-audit</artifactId>
+                <artifactId>z-security-audit</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-audit-core</artifactId>
+                <artifactId>z-security-audit-core</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-audit-starter</artifactId>
+                <artifactId>z-security-audit-starter</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-audit-web</artifactId>
+                <artifactId>z-security-audit-web</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
