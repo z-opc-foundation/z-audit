@@ -8,7 +8,6 @@ import com.zifang.z.security.audit.core.service.ChainAnchorService;
 import com.zifang.z.security.audit.core.service.PersistentAuditStore;
 import com.zifang.z.security.audit.core.service.PersistentChainAnchorStore;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
-import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
@@ -30,18 +29,8 @@ import org.springframework.context.annotation.Import;
  * @author zifang
  */
 @AutoConfiguration
-@AutoConfigureAfter(name = "com.zifang.z.security.starter.config.SecurityStarterAutoConfiguration")
+@Import(AuditModuleDataSource.class)
 public class AuditStarterAutoConfiguration {
-
-    /**
-     * 本域数据源：宿主已引入 z-security 统一编排装配（{@code SecurityModuleDataSource} 存在）时让位，
-     * 避免同一 Mapper 包被二次 {@code @MapperScan} 绑到两个 sqlSessionFactory。
-     */
-    @org.springframework.context.annotation.Configuration
-    @ConditionalOnMissingBean(type = "com.zifang.z.security.starter.config.SecurityModuleDataSource")
-    @Import(AuditModuleDataSource.class)
-    static class ModuleDataSourceImport {
-    }
 
     /**
      * 落库版审计存储（**同时是 Sink 与 Query**）。
