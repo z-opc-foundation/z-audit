@@ -56,7 +56,7 @@ public class AuditStarterAutoConfiguration {
      * @param store 落库存储
      * @return 审计门面
      */
-    @Bean
+    @Bean(name = "zSecurityAuditService")
     @ConditionalOnMissingBean
     public AuditService auditService(PersistentAuditStore store) {
         AuditService service = new AuditService(store);
